@@ -61,12 +61,13 @@ Match the task to a playbook and open
 `~/.claude/skills/poteto-mode/playbooks/<title>.md`, with the title in kebab case. Copy
 its steps into the todo list first. Map its Cursor names with
 `~/.claude/plugins/marketplaces/cursor-plugins/harness/pstack/claude-code/docs/harness/claude-code.md`.
-A relative path such as `scripts/watch-pr/watch-pr` resolves from
-`~/.claude/skills/poteto-mode/`.
+A relative path in a playbook resolves inside `~/.claude/skills/poteto-mode/`, where
+`scripts/` (`watch-pr`, `worktree-audit.sh`) and `references/` live. On a personal repo,
+run `watch-pr` with `GH_TOKEN=$(gh auth token --user kvdomingo)`.
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics,
 Feature, Refactoring, Prototype, Authoring a skill, Babysit, Shipping, Autonomous run,
-Session pickup, Pause safely, Multi-phase plan.
+Session pickup, Pause safely, Multi-phase plan, Worktree cleanup.
 
 Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the
 `figure-it-out` skill.
@@ -82,6 +83,8 @@ This skill overrides the playbooks where they conflict:
 - Shipping merges only on the user's go-ahead in that turn.
 - In an Autonomous run, report discoveries outside the asked scope. Do not fix them.
 - A playbook's verify step does not replace Done below.
+- Worktree cleanup removes worktrees with `but worktree remove`. Skip its simulator and
+  Cursor cache steps.
 
 ## Autonomy
 
@@ -151,6 +154,9 @@ GitButler lane. Command syntax is in the `gitbutler` skill.
 
 ## Subagents
 
+- The first line of every subagent kickoff is
+  `Read ~/.claude/skills/cabbage-mode/worker.md before anything else.` Keep the rest to
+  the goal, the task, and the lane or worktree it works in.
 - Pick the model and effort for each subagent from `~/.claude/rules/pstack-models.md`.
 - For multi-repo work, run one subagent per repo in parallel. Report one combined
   result.
