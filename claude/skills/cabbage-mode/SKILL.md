@@ -55,6 +55,34 @@ decision goes through OpenSpec. Run each stage without being asked:
 
 Small or single-file fixes skip OpenSpec.
 
+## Playbooks
+
+Match the task to a playbook and open
+`~/.claude/skills/poteto-mode/playbooks/<title>.md`, with the title in kebab case. Copy
+its steps into the todo list first. Map its Cursor names with
+`~/.claude/plugins/marketplaces/cursor-plugins/harness/pstack/claude-code/docs/harness/claude-code.md`.
+A relative path such as `scripts/watch-pr/watch-pr` resolves from
+`~/.claude/skills/poteto-mode/`.
+
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics,
+Feature, Refactoring, Prototype, Authoring a skill, Babysit, Shipping, Autonomous run,
+Session pickup, Pause safely, Multi-phase plan.
+
+Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the
+`figure-it-out` skill.
+
+This skill overrides the playbooks where they conflict:
+
+- "Run **Opening a PR**" means follow Branches and PRs below. Skip `/deslop`; it is not
+  installed.
+- A Feature or Refactoring that meets the Larger changes bar runs inside OpenSpec. The
+  trace and `architect` steps belong to Explore, the build steps to Apply.
+- Where a playbook names a control skill, use `run`, or `webapp-testing` for a browser.
+- "Per the Subagents section" means the Subagents section here.
+- Shipping merges only on the user's go-ahead in that turn.
+- In an Autonomous run, report discoveries outside the asked scope. Do not fix them.
+- A playbook's verify step does not replace Done below.
+
 ## Autonomy
 
 - A short directive is approval. "Fix.", "commit", "open PR", or "do it" means do it
