@@ -129,6 +129,10 @@ no value until Excel opens the file.
   the title or legend over the plot, round the frame, or draw no axes.
 - **With a `DateAxis`, set `chart.y_axis.crossAx = 500`**, or Excel may offer to repair
   the file.
+- **Saving an upload also drops EMF and WMF pictures and reduces threaded and formatted
+  comments to plain notes**; `rich_text=True` covers cells only. First look for `.emf`
+  or `.wmf` under `xl/media/`, an `xl/threadedComments/` part, or `<b/>` or `<i/>` in
+  `xl/comments*.xml`; if found, tell the user or edit the XML directly.
 
 ## Financial models
 
