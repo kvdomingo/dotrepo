@@ -120,6 +120,13 @@ no value until Excel opens the file.
 - **Partly bold or italic cell text is flattened** unless
   `load_workbook(rich_text=True)`; such a `.value` is then a `CellRichText`, not a
   `str`.
+- **Symbol and Wingdings text reads as the letter stored, not the sign shown**: "250 µg"
+  reads `250 mg` and a tick reads `ü` in `markitdown`, `pandas` and `openpyxl`. Before
+  you quote units or save an upload, run `python scripts/symbol_rows.py file.xlsx`. It
+  prints the affected rows, with Greek letters as drawn and other signs marked
+  (`[Wingdings font: ü]`). Take their text from there, read unlisted rows as stored, and
+  load with `rich_text=True` if you will save, or the file itself will show mg. If it
+  finds none, don't mention it.
 - **Every new formula needs its own `number_format`** (date, %, currency): nothing
   infers it, so a date shows as `45337` and 30% as `0.3`.
 - **On every new chart set `chart.roundedCorners = False`, `.overlay = False` on its
