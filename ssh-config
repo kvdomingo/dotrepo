@@ -7,6 +7,11 @@ Host gitlab.com
     User git
     IdentityFile ~/.ssh/id_rsa
 
+Host bastion
+    HostName 10.10.0.200
+    User root
+    IdentityFile ~/.ssh/id_ed25519
+
 Host pihole1
     HostName 10.10.1.53
     User root
