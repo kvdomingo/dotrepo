@@ -10,3 +10,6 @@ if [[ "$PLATFORM" = "macos" ]]; then
 else
   eval "$($HOME/.local/bin/mise activate zsh --shims)"
 fi
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac

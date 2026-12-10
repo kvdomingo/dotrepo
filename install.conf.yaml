@@ -8,6 +8,7 @@
     - "~/.config"
 
 - link:
+    ~/.agents/AGENTS.md: claude/CLAUDE.md
     ~/.agents/skills: claude/skills
     ~/.claude/CLAUDE.md: claude/CLAUDE.md
     ~/.claude/RTK.md: claude/RTK.md
@@ -29,6 +30,8 @@
     ~/.gitconfig:
     ~/eyva/.gitconfig: gitconfig-eyva
     ~/.gitignore:
+    ~/.hermes/AGENTS.md: claude/CLAUDE.md
+    ~/.hermes/skills: claude/skills
     ~/idea-watchers.xml:
     ~/.opencode/skills: claude/skills
     ~/.profile:

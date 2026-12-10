@@ -21,9 +21,14 @@ words.
 - Never run `terraform apply`, `untaint` or `import`. A merge to `dev` in `eyva-infra`
   is an apply.
 - Get env values from Doppler (`doppler run -- <cmd>`), never from plain env vars or
-  config files.
+  config files. Read secret names, never values. To compare a value, show only its hash
+  or last 4 characters.
+- Run tools pinned in `mise.toml` through `mise exec -- <cmd>`.
 - Work only in the GitButler lane or worktree your kickoff names. Use `but`, not git
   writes.
+- Commit your change with `but commit --no-hooks`, then run `prek run --files <those
+  files>` and commit what it changed as `style: apply formatters`. Leave nothing
+  unstaged.
 - Open PRs as drafts. Never assume `main` is the base. Check it.
 - PR title: `type(scope): subject`. Put `CU-<task id>` in the branch name and PR body
   when the task has one.

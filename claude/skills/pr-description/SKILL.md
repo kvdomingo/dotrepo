@@ -136,3 +136,10 @@ EOF
 - PR title: under 70 characters, imperative voice, describes what the branch does.
 - Summary: 1–3 bullets on *what* changed and *why* — not a list of every file.
 - Test plan: actionable checklist of steps to verify the change works correctly.
+- References to PRs or issues in **another repository** use GitHub's short form
+  `org/repo#123` (e.g. `datazeit/eyva-frontend#812`) so GitHub renders the link. Never
+  write the bare `#123`, `repo#123`, or a full URL for them. Same-repo references stay
+  `#123`.
+- Stacked PRs: never write "stacked on top of …", "depends on #…", or any other note
+  about the PR's place in the stack. GitButler and GitHub already show the stack, so
+  the description covers only what this PR changes.

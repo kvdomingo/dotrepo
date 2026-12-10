@@ -39,6 +39,8 @@ Commits, GitButler, branch naming, and code comments follow `~/.claude/CLAUDE.md
   pattern in the repo or a sibling repo, and use it. Prefer official upstream images and
   native features over hand-rolled scripts.
 - Fix the root cause. Do not offer a workaround.
+- Read "all X" literally. It covers file names, paths, and identifiers, not only file
+  contents. Sweep the whole repo with `rg` and `rg --files` before you call it done.
 - When the user overrules or drops a finding, it stays dropped in all later rounds. If
   you keep making the same mistake, save it to global ai-memory.
 
@@ -105,11 +107,16 @@ This skill overrides the playbooks where they conflict:
   debug a connection. Ask the user.
 - Do not add per-repo config files to make a tool work.
 
-## Config and secrets
+## Config, secrets, and tools
 
 - Values derived from Terraform state go through Terraform. Every other env value goes
   through Doppler. Secrets never come from plain environment variables.
-- Run commands that need env vars as `doppler run -- <cmd>`.
+- Run commands that need secrets through the secret tool: `doppler run -- <cmd>`,
+  `infisical run -- <cmd>`.
+- Read secret names, never secret values. To compare a value, for example local against
+  prod, show only its hash or its last 4 characters.
+- Run tools pinned in `mise.toml` through `mise exec -- <cmd>`. The version on `PATH`
+  can differ from the pin.
 
 ## Parallel work
 
@@ -129,10 +136,23 @@ GitButler lane. Command syntax is in the `gitbutler` skill.
 - After a branch lands, `but worktree remove` its worktree, or reuse it with
   `but worktree recycle`.
 
+## Commits
+
+- Leave no unstaged changes from your session.
+- Keep every change a linter or formatter makes, in its own commit, so the real diff
+  stays readable. This overrides "if a hook modifies files, try again" in
+  `~/.claude/CLAUDE.md`.
+  1. Commit your change with `but commit --no-hooks`.
+  2. Run `prek run --files <the files you committed>`.
+  3. If it changed files, commit them as `style: apply formatters` with hooks on.
+  4. If a hook fails without fixing anything, fix it and amend the fix into your change
+     commit.
+
 ## Branches and PRs
 
-- Run `but` if it is installed. Never assume `main` is the base branch. Check, because
-  it is usually `dev`.
+- If `but` is installed, use it for every VCS write, even when the checkout does not
+  look like a GitButler workspace. Never fall back to plain git on your own.
+- Never assume `main` is the base branch. Check, because it is usually `dev`.
 - Use the branch or stack the user named or already created. Fold follow-up work into
   the open PR rather than starting a new branch.
 - Open a draft PR as soon as a change is pushable. Do not wait to be asked. This
