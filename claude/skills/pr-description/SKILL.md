@@ -107,6 +107,9 @@ When rewriting, **preserve verbatim** any blocks authored by other AI agents or 
 and any human-written content that is still relevant. Reuse the existing section
 structure rather than reorganizing it.
 
+Rewrite your own sections so they describe the PR as it is now. Replace outdated
+statements in place; never append a correction, amendment or changelog note.
+
 ```bash
 gh pr edit --body "$(cat <<'EOF'
 ## Summary
@@ -143,3 +146,7 @@ EOF
 - Stacked PRs: never write "stacked on top of …", "depends on #…", or any other note
   about the PR's place in the stack. GitButler and GitHub already show the stack, so
   the description covers only what this PR changes.
+- The description is a current, factual overview of the PR as it stands. Never include
+  the history of how it was written: no "Correction to the earlier notes", "Update:",
+  "Edit:", "previously this said…", "amended to…", or notes about earlier revisions,
+  review rounds or fixes made along the way. Reviewers only need the current state.

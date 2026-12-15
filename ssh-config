@@ -160,3 +160,12 @@ Host eyva-crawl-proxy
     HostName 91.99.155.97
     User root
     IdentityFile ~/.ssh/id_ed25519_eyva
+
+Host eyva-gpu
+    HostName 148.251.195.103
+    User root
+    IdentityFile ~/.ssh/id_ed25519_eyva
+
+Host 148.251.195.103
+    User root
+    IdentityFile ~/.ssh/id_ed25519_eyva
