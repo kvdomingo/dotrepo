@@ -9,7 +9,7 @@ fetch_remote_versions_timeout = "10s"
 [tools]
 usage = "latest"
 task = "latest"
-node = { version = "lts", postinstall = "npm install -g @fission-ai/openspec@latest @tawandotorg/claude-sync@latest @deekseek-ai/dsh@latest" }
+node = { version = "lts", postinstall = "npm install -g @fission-ai/openspec@latest @tawandotorg/claude-sync@latest @deepseek-ai/dsh@latest" }
 terraform = "latest"
 rust = "latest"
 helmfile = "latest"
@@ -68,7 +68,6 @@ pnpm = "latest"
 zizmor = "latest"
 supabase = "latest"
 herdr = "latest"
-pi = "latest"
 witr = "latest"
 infisical = { version = "latest", asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz" }
 "aqua:madelynnblue/sqlfmt" = "latest"
@@ -78,7 +77,6 @@ yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
 copilot = "latest"
 antigravity-cli = "latest"
 zellij = "latest"
-oh-my-pi = { version = "latest", rename_exe = "omp" }
 gcloud = { version = "latest", postinstall = "$(gcloud info --format=\"value(basic.python_location)\") -m pip install -U numpy" }
 headscale = "latest"
 "aqua:versity/versitygw" = "latest"
