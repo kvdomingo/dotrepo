@@ -1,12 +1,10 @@
-# General Guidelines
-
----
-
-Adhere to the VCS guidelines below. Use GitButler (`but`) if it is installed. Otherwise,
-fall back to plain `git`.
-
 <!-- gitbutler-agent-setup:start -->
 ## Version control
+
+Plain `git` is the default. Use the guidelines below only when GitButler (`but`)
+is installed AND the checkout is on a GitButler workspace branch
+(`gitbutler/workspace`); otherwise use plain `git` for inspection and writes, and
+do not convert the repository to a GitButler workspace unless the user asks.
 
 - Use GitButler (`but`) for version-control inspection and write operations, including
   status, diffs, branching, committing, pushing, and history edits.
@@ -96,5 +94,3 @@ fall back to plain `git`.
 - Only tidy unpublished local history unless the user explicitly authorizes changing
   pushed or shared history.
 <!-- gitbutler-agent-setup:end -->
-
----

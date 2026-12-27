@@ -1,15 +1,12 @@
+9PFXXSHC64H3
 9PKTQ5699M62
 Adobe.CreativeCloud
 APIDocumentation.Scalar
-Comfy.ComfyUI-Desktop
-DifferentAI.OpenWork
 Discord.Discord
 ElectronicArts.EADesktop
-Entropy6.XMeters
 Figma.Figma
 Google.Chrome
 Guru3D.Afterburner
-Overwolf.CurseForge
 Rakuten.Viber
 Rem0o.FanControl
 ZedIndustries.Zed

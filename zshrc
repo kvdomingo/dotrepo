@@ -25,6 +25,7 @@ export AI_MEMORY_SERVER_URL="https://memory.lab.kvd.studio"
 export ADMIN_ENDPOINT_URL="https://versity-api.dev.kvd.studio"  # Versity Gateway
 export CLOUDSDK_HOME="$HOME/.local/share/mise/installs/gcloud/latest"
 export BUT_THEME="dark"
+export DOTNET_ROOT="${HOME}/.local/share/mise/dotnet-root"
 
 path=(
   # mise shims cost ~270ms per exec and atuin runs on every command
@@ -99,12 +100,10 @@ else
 fi
 
 if [[ "$PLATFORM" == "wsl" ]]; then
-  alias code="'/mnt/c/Program Files/Microsoft VS Code/bin/code'"
-  alias cursor="/mnt/c/Users/Kenneth/AppData/Local/Programs/cursor/resources/app/bin/cursor"
   alias zed="/mnt/c/Users/Kenneth/AppData/Local/Programs/Zed/bin/zed"
   alias clip="clip.exe"
   alias explorer="explorer.exe"
-  alias trae="/mnt/c/Users/Kenneth/AppData/Local/Programs/Trae/Trae.exe > /dev/null 2>&1 &"
+  alias agv="'/mnt/c/Users/Kenneth/AppData/Local/Programs/Antigravity IDE/bin/antigravity-ide'"
 
   notify-send() {
     wsl-notify-send.exe --category $WSL_DISTRO_NAME "${@}";
@@ -129,6 +128,3 @@ precmd() {
 eval "$(zoxide init zsh)"
 # after fzf and OMZ key-bindings so atuin owns ^R and up-arrow
 eval "$(atuin init zsh)"
-
-# Hermes Agent command
-case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
